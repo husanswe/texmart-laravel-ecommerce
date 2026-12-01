@@ -15,6 +15,8 @@ class ProductVariantForm
             ->components([
                 Select::make('product_id')
                     ->relationship('product', 'name')
+                    // name is a translatable JSON column; plucking it would list raw {"uz":…} JSON.
+                    ->getOptionLabelFromRecordUsing(fn ($record) => $record->name)
                     ->searchable()
                     ->required(),
                 

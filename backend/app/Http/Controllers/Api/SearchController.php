@@ -41,6 +41,8 @@ class SearchController extends Controller
             ->select('id', 'name', 'slug')
             ->limit(5)
             ->get()
+            // name is translatable; return it in the request's language.
+            ->map(fn ($p) => ['id' => $p->id, 'name' => $p->name, 'slug' => $p->slug])
         );
             
     }

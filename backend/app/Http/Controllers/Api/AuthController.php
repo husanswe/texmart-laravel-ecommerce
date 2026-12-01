@@ -31,7 +31,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi!", 
+            'message' => __("Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi!"), 
             'user' => $user,
             'token' => $token
             ], 201);
@@ -45,7 +45,7 @@ class AuthController extends Controller
 
         if (!$user || !Hash::check($validatedData['password'], $user->password)) {
             return response()->json([
-                'message' => "Telefon raqam yoki parol noto'g'ri."
+                'message' => __("Telefon raqam yoki parol noto'g'ri.")
             ], 401);
         }
 
@@ -59,7 +59,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
         
         return response()->json([
-            'message' => "Tizimga muvafaqiyatli kirildi!",
+            'message' => __("Tizimga muvafaqiyatli kirildi!"),
             'user' => $user,
             'token' => $token
         ]);
@@ -75,7 +75,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'Tizimdan muvafaqiyatli chiqib ketdingiz.'
+            'message' => __('Tizimdan muvafaqiyatli chiqib ketdingiz.')
         ], 200);
     }
 }

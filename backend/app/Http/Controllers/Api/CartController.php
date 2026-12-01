@@ -58,7 +58,7 @@ class CartController extends Controller
         );
 
         return response()->json([
-            'message' => "Tovar muvaffaqiyatli savatga qo'shildi",
+            'message' => __("Tovar muvaffaqiyatli savatga qo'shildi"),
             'data' => $cart
         ], 200);
     }
@@ -76,7 +76,7 @@ class CartController extends Controller
         );
 
         return response()->json([
-            'message' => 'Savatdagi mahsulot miqdori yangilandi.',
+            'message' => __('Savatdagi mahsulot miqdori yangilandi.'),
             'data' => $cart
         ], 200);
     }
@@ -86,7 +86,7 @@ class CartController extends Controller
         $cart = $cartService->removeItem($request, $id);
 
         return response()->json([
-            'message' => "Mahsulot savatdan o'chirildi",
+            'message' => __("Mahsulot savatdan o'chirildi"),
             'data' => $cart
         ], 200);
     }

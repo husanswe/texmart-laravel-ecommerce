@@ -24,6 +24,8 @@ class ProductForm
 
                 Select::make('category_id')
                     ->relationship('category', 'name')
+                    // name is a translatable JSON column; plucking it would list raw {"uz":…} JSON.
+                    ->getOptionLabelFromRecordUsing(fn ($record) => $record->name)
                     ->searchable()
                     ->preload()
                     ->required(),

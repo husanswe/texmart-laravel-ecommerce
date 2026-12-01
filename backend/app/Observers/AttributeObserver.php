@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Attribute;
-use Illuminate\Support\Facades\Cache;
+use App\Http\Controllers\Api\FilterController;
 
 
 class AttributeObserver
@@ -37,6 +37,6 @@ class AttributeObserver
 
     protected function clearFilterCache(): void
     {
-        Cache::forget('filter.options');
+        FilterController::forgetCache();
     }
 }

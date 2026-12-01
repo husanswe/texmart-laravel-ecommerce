@@ -60,7 +60,7 @@ class CartService
 
         if ($totalQuantity > $variant->stock) {
             throw ValidationException::withMessages([
-                'quantity' => 'Tovar soni stokdagidan oshib ketdi!'
+                'quantity' => __('Tovar soni stokdagidan oshib ketdi!')
             ]);
         }
 
@@ -92,7 +92,7 @@ class CartService
         // Reject only increases past stock — reducing an over-stock quantity must always work.
         if ($quantity > $cartItem->quantity && $quantity > $variant->stock) {
             throw ValidationException::withMessages([
-                'quantity' => "So'ralgan miqdor mavjud zaxiradan oshib ketdi."
+                'quantity' => __("So'ralgan miqdor mavjud zaxiradan oshib ketdi.")
             ]);
         }
 
@@ -150,7 +150,7 @@ class CartService
                 
                 if ($totalQuantity > $variant->stock) {
                     throw ValidationException::withMessages([
-                        'quantity' => 'Mahsulot miqdori mavjud zaxiradan oshib ketdi.'
+                        'quantity' => __('Mahsulot miqdori mavjud zaxiradan oshib ketdi.')
                     ]);
                 }
 

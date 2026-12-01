@@ -19,7 +19,14 @@ class FavoriteController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $favorites->items(),
+            // name is translatable; map it so each product carries its name in the
+            // request's language, not the full set of translations.
+            'data' => collect($favorites->items())->map(fn ($p) => [
+                'id' => $p->id,
+                'name' => $p->name,
+                'price' => $p->price,
+                'slug' => $p->slug,
+            ])->values(),
             'meta' => [
                 'current_page' => $favorites->currentPage(),
                 'last_page' => $favorites->lastPage(),
@@ -44,7 +51,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Mahsulot sevimlilarga qo\'shildi.'
+            'message' => __('Mahsulot sevimlilarga qo\'shildi.')
         ], 200);
     }
 
@@ -58,7 +65,7 @@ class FavoriteController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Tovar sevimlilar ro\'yxatidan olib tashlandi.'
+            'message' => __('Tovar sevimlilar ro\'yxatidan olib tashlandi.')
         ], 200);
     }
 

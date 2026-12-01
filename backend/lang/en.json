@@ -1,0 +1,17 @@
+{
+    "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi!": "Registration successful!",
+    "Telefon raqam yoki parol noto'g'ri.": "Incorrect phone number or password.",
+    "Tizimga muvafaqiyatli kirildi!": "Signed in successfully!",
+    "Tizimdan muvafaqiyatli chiqib ketdingiz.": "You have signed out successfully.",
+    "Tovar muvaffaqiyatli savatga qo'shildi": "Product added to cart",
+    "Savatdagi mahsulot miqdori yangilandi.": "Cart quantity updated.",
+    "Mahsulot savatdan o'chirildi": "Product removed from cart",
+    "Mahsulot sevimlilarga qo'shildi.": "Product added to favorites.",
+    "Tovar sevimlilar ro'yxatidan olib tashlandi.": "Product removed from favorites.",
+    "Savat bo'sh yoki mavjud emas.": "Your cart is empty or does not exist.",
+    "Mahsulot zaxirasi yetarli emas.": "Not enough stock for this product.",
+    "Order created successfully.": "Order created successfully.",
+    "Tovar soni stokdagidan oshib ketdi!": "Quantity exceeds the available stock!",
+    "So'ralgan miqdor mavjud zaxiradan oshib ketdi.": "The requested quantity exceeds the available stock.",
+    "Mahsulot miqdori mavjud zaxiradan oshib ketdi.": "The product quantity exceeds the available stock."
+}

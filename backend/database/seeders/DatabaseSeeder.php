@@ -10,6 +10,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeders write plain strings into translatable columns; with the locale
+        // pinned to uz those strings become the Uzbek translation.
+        app()->setLocale('uz');
+
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -23,7 +27,9 @@ class DatabaseSeeder extends Seeder
             AttributeCategorySeeder::class,
             ProductSeeder::class,
             ProductImageSeeder::class,
-            OrderSeeder::class
+            OrderSeeder::class,
+            // Russian and English content, applied on top of the Uzbek above.
+            TranslationSeeder::class,
         ]);
     }
 }

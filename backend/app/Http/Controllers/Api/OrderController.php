@@ -49,7 +49,7 @@ class OrderController extends Controller
 
             if (!$cart || !$cart->cartItems()->exists()) {
                 throw ValidationException::withMessages([
-                    'cart' => 'Savat bo\'sh yoki mavjud emas.'
+                    'cart' => __('Savat bo\'sh yoki mavjud emas.')
                 ]);
             }
 
@@ -65,7 +65,7 @@ class OrderController extends Controller
 
                 if ($cartItem->quantity > $variant->stock) {
                     throw ValidationException::withMessages([
-                        'cart' => 'Mahsulot zaxirasi yetarli emas.'
+                        'cart' => __('Mahsulot zaxirasi yetarli emas.')
                     ]);
                 }
 
@@ -119,7 +119,7 @@ class OrderController extends Controller
         SendOrderConfirmationEmail::dispatch($order);
         
         return response()->json([
-            'message' => 'Order created successfully.',
+            'message' => __('Order created successfully.'),
             'data' => $order
         ], 201);
     }

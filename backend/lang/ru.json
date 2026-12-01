@@ -1,0 +1,17 @@
+{
+    "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi!": "Пользователь успешно зарегистрирован!",
+    "Telefon raqam yoki parol noto'g'ri.": "Неверный номер телефона или пароль.",
+    "Tizimga muvafaqiyatli kirildi!": "Вход выполнен успешно!",
+    "Tizimdan muvafaqiyatli chiqib ketdingiz.": "Вы успешно вышли из системы.",
+    "Tovar muvaffaqiyatli savatga qo'shildi": "Товар добавлен в корзину",
+    "Savatdagi mahsulot miqdori yangilandi.": "Количество товара в корзине обновлено.",
+    "Mahsulot savatdan o'chirildi": "Товар удалён из корзины",
+    "Mahsulot sevimlilarga qo'shildi.": "Товар добавлен в избранное.",
+    "Tovar sevimlilar ro'yxatidan olib tashlandi.": "Товар удалён из избранного.",
+    "Savat bo'sh yoki mavjud emas.": "Корзина пуста или не существует.",
+    "Mahsulot zaxirasi yetarli emas.": "Недостаточно товара на складе.",
+    "Order created successfully.": "Заказ успешно оформлен.",
+    "Tovar soni stokdagidan oshib ketdi!": "Количество превышает остаток на складе!",
+    "So'ralgan miqdor mavjud zaxiradan oshib ketdi.": "Запрошенное количество превышает остаток на складе.",
+    "Mahsulot miqdori mavjud zaxiradan oshib ketdi.": "Количество товара превышает остаток на складе."
+}

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Spatie\Translatable\Facades\Translatable;
 use App\Models\Attribute;
 use App\Models\AttributeValue;
 use App\Models\Brand;
@@ -31,6 +32,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // A missing ru/en translation falls back to Uzbek, the language all content
+        // was written in, and then to whatever translation exists — never to null.
+        Translatable::fallback(fallbackLocale: 'uz', fallbackAny: true);
+
         Model::preventLazyLoading(! app()->isProduction());
         Category::observe(CategoryObserver::class);
         Brand::observe(BrandObserver::class);

@@ -22,18 +22,18 @@ class ProductSeeder extends Seeder
         $SamsungBrand = Brand::where('slug', 'samsung')->first();
 
         $appleBrand = Brand::where('slug', 'apple')->first();
-        $ram8 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value', '8')->first();
-        $ram12 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value', '12')->first();
-        $ram16 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value', '16')->first();
-        $ram24 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value', '24')->first();
-        $ram32 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value', '32')->first();
+        $ram8 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value->uz', '8')->first();
+        $ram12 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value->uz', '12')->first();
+        $ram16 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value->uz', '16')->first();
+        $ram24 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value->uz', '24')->first();
+        $ram32 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ram'))->where('value->uz', '32')->first();
         
-        $storage128 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value', '128')->first();
-        $storage256 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value', '256')->first();
-        $storage512 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value', '512')->first();
-        $storage1024 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value', '1024')->first();
+        $storage128 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value->uz', '128')->first();
+        $storage256 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value->uz', '256')->first();
+        $storage512 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value->uz', '512')->first();
+        $storage1024 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'storage'))->where('value->uz', '1024')->first();
         $hpBrand = Brand::where('slug', 'hp')->first();
-        $colorWhite = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $colorWhite = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
         
 
         $tvsCat = Category::where('slug', 'televizorlar')->first();
@@ -54,16 +54,16 @@ class ProductSeeder extends Seeder
         $TefalBrand = Brand::where('slug', 'tefal')->first();
         $PolarisBrand = Brand::where('slug', 'polaris')->first();
 
-        $screen55 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value', '55')->first();
-        $res4k = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value', '4K')->first();
+        $screen55 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value->uz', '55')->first();
+        $res4k = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value->uz', '4K')->first();
 
-        $colorSilver = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Silver')->first();
+        $colorSilver = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Silver')->first();
 
 
         // Fetching attribute values i'll attach
-        $colorBlack = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Black')->first();
-        $colorBlue = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Blue')->first();
-        $colorRed = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Red')->first();
+        $colorBlack = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Black')->first();
+        $colorBlue = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Blue')->first();
+        $colorRed = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Red')->first();
 
         // Creating product - Phone
         $redmi = Product::create([
@@ -472,8 +472,8 @@ class ProductSeeder extends Seeder
 
 
         // ARTEL TV
-        $screen32 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value', '32')->first();
-        $resFHD = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value', 'Full HD')->first();
+        $screen32 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value->uz', '32')->first();
+        $resFHD = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value->uz', 'Full HD')->first();
 
         $artelTV = Product::create([
             'category_id' => $tvsCat->id,
@@ -519,8 +519,8 @@ class ProductSeeder extends Seeder
 
 
         // LG TV
-        $screen65 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value', '65')->first();
-        $res8K = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value', '8K')->first();
+        $screen65 = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'screen-size'))->where('value->uz', '65')->first();
+        $res8K = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'resolution'))->where('value->uz', '8K')->first();
 
         $lgTV = Product::create([
             'category_id' => $tvsCat->id,
@@ -556,8 +556,8 @@ class ProductSeeder extends Seeder
 
 
         //  FRIDGES.Bosch Fridge
-        $boschCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '574 L')->first();
-        $boschColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Stainless Steel')->first();
+        $boschCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '574 L')->first();
+        $boschColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Stainless Steel')->first();
         
         $boschFridge = Product::create([
             'category_id' => $fridgesCat->id,
@@ -595,8 +595,8 @@ class ProductSeeder extends Seeder
 
 
         // Samsung RT32FAJBDSA (322L) Fridge
-        $samsungCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '322 L')->first();
-        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Stainless Steel')->first();
+        $samsungCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '322 L')->first();
+        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Stainless Steel')->first();
 
         $samsungFridge = Product::create([
             'category_id' => $fridgesCat->id,
@@ -631,8 +631,8 @@ class ProductSeeder extends Seeder
 
 
         // Sovutgich ARTEL HD 430 RWENE
-        $artelCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '330 L')->first();
-        $artelColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Stainless Steel')->first();
+        $artelCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '330 L')->first();
+        $artelColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Stainless Steel')->first();
 
         $artelFridge = Product::create([
             'category_id' => $fridgesCat->id,
@@ -660,8 +660,8 @@ class ProductSeeder extends Seeder
 
 
         // WASHING MACHINES. LG F2V3PS6W
-        $lgCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '8 kg')->first();
-        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $lgCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '8 kg')->first();
+        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $lgWashingMachine = Product::create([
             'category_id' => $washingMachineCat->id,
@@ -688,8 +688,8 @@ class ProductSeeder extends Seeder
 
 
         // Samsung WW70AG4S21VELD kir yuvish mashinasi
-        $samsungCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '7 kg')->first();
-        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $samsungCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '7 kg')->first();
+        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $samsungWashingMachine = Product::create([
             'category_id' => $washingMachineCat->id,
@@ -717,8 +717,8 @@ class ProductSeeder extends Seeder
 
 
         // Toshiba TW-BL80A2UZ(WK) kir yuvish mashinasi
-        $toshibaCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '7 kg')->first();
-        $toshibaColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $toshibaCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '7 kg')->first();
+        $toshibaColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $toshibaWashingMachine = Product::create([
             'category_id' => $washingMachineCat->id,
@@ -746,8 +746,8 @@ class ProductSeeder extends Seeder
 
 
         // Hisense Washing Machine
-        $hisenseCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '7 kg')->first();
-        $hisenseColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $hisenseCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '7 kg')->first();
+        $hisenseColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $hisenseWashingMachine = Product::create([
             'category_id' => $washingMachineCat->id,
@@ -779,8 +779,8 @@ class ProductSeeder extends Seeder
         ]);
 
         // AIR CONDITIONER LG B18TS
-        $lgAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value', '18000 BTU')->first();
-        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $lgAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value->uz', '18000 BTU')->first();
+        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $lgAC = Product::create([
             'category_id' => $acCat->id,
@@ -808,8 +808,8 @@ class ProductSeeder extends Seeder
 
 
         // Konditsioner Samsung AR09TXHQASINUA
-        $samsungAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value', '9000 BTU')->first();
-        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $samsungAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value->uz', '9000 BTU')->first();
+        $samsungColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
 
         $samsungAC = Product::create([
             'category_id' => $acCat->id,
@@ -850,8 +850,8 @@ class ProductSeeder extends Seeder
 
 
         // Artel 12HS S SIR1W12BE Konditsioneri
-        $artelAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value', '12000 BTU')->first();
-        $artelColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'White')->first();
+        $artelAcCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'ac-capacity'))->where('value->uz', '12000 BTU')->first();
+        $artelColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'White')->first();
         
         $artelAC = Product::create([
             'category_id' => $acCat->id,
@@ -881,8 +881,8 @@ class ProductSeeder extends Seeder
 
 
         // SMALL APPLIANCES. Steam Iron Braun FI3194BK
-        $BraunIronPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '2400 W')->first();
-        $BraunColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Blue')->first(); 
+        $BraunIronPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '2400 W')->first();
+        $BraunColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Blue')->first(); 
         
         $BraunIron = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -912,8 +912,8 @@ class ProductSeeder extends Seeder
 
 
         // Dazmol Philips DST8021/30
-        $PhilipsIronPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '3000 W')->first();
-        $PhilipsColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Purple')->first();
+        $PhilipsIronPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '3000 W')->first();
+        $PhilipsColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Purple')->first();
         
         $PhilipsIron = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -944,7 +944,7 @@ class ProductSeeder extends Seeder
 
 
         // Vacuum Cleaner 
-        $SamsungVacuumPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '2000 W')->first();
+        $SamsungVacuumPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '2000 W')->first();
         
         $SamsungVacuum = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -975,8 +975,8 @@ class ProductSeeder extends Seeder
 
 
         // Chang Yutgich LG VC73189NHTS
-        $LGVacuumPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '2000 W')->first();
-        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Dark Blue')->first();
+        $LGVacuumPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '2000 W')->first();
+        $lgColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Dark Blue')->first();
         
         $LgVacuum = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1006,8 +1006,8 @@ class ProductSeeder extends Seeder
 
 
         // MICROWAVE OVEN. LG MS2042DB
-        $LgMicrowavePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '700 W')->first();
-        $LgMicrowaveCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '20 L')->first(); 
+        $LgMicrowavePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '700 W')->first();
+        $LgMicrowaveCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '20 L')->first(); 
 
         $LgMicrowave = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1042,8 +1042,8 @@ class ProductSeeder extends Seeder
 
 
         // Mikroto`lqinli Pech Samsung ME83KRW-1KBW
-        $SamsungMicrowavePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '800 W')->first();
-        $SamsungMicrowaveCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '23 L')->first(); 
+        $SamsungMicrowavePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '800 W')->first();
+        $SamsungMicrowaveCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '23 L')->first(); 
 
         $SamsungMicrowave = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1076,8 +1076,8 @@ class ProductSeeder extends Seeder
 
 
         // ELECTRIC KETTLE. Tefal KO693110
-        $TefalKettlePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '1800 W')->first();
-        $TefalKettleCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '1.5 L')->first(); 
+        $TefalKettlePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '1800 W')->first();
+        $TefalKettleCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '1.5 L')->first(); 
 
         $TefalKettle = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1110,8 +1110,8 @@ class ProductSeeder extends Seeder
 
 
         // Electric Kettle Braun WK5205BK
-        $BraunKettlePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '1800 W')->first();
-        $BraunKettleCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value', '1.5 L')->first(); 
+        $BraunKettlePower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '1800 W')->first();
+        $BraunKettleCap = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'capacity'))->where('value->uz', '1.5 L')->first(); 
 
         $BraunKettle = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1146,8 +1146,8 @@ class ProductSeeder extends Seeder
 
 
         // HAIR DRYER. Polaris PHD 2289AC
-        $PolarisDryerPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '2200 W')->first();
-        $PolarisDryerColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Black')->first();
+        $PolarisDryerPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '2200 W')->first();
+        $PolarisDryerColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Black')->first();
 
         $PolarisDryer = Product::create([
             'category_id' => $SmallAppliancesCat->id,
@@ -1177,8 +1177,8 @@ class ProductSeeder extends Seeder
 
 
         // Hair Dryer Philips HPS920/00
-        $PhilipsDryerPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value', '2300 W')->first();
-        $PhilipsDryerColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value', 'Black')->first();
+        $PhilipsDryerPower = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'power'))->where('value->uz', '2300 W')->first();
+        $PhilipsDryerColor = AttributeValue::whereHas('attribute', fn($q) => $q->where('slug', 'color'))->where('value->uz', 'Black')->first();
 
         $PhilipsDryer = Product::create([
             'category_id' => $SmallAppliancesCat->id,
