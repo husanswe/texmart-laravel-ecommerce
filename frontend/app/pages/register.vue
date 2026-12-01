@@ -2,7 +2,8 @@
 
 import { Eye, EyeOff } from '@lucide/vue'
 definePageMeta({ middleware: 'guest' })
-useSeoMeta({ title: "Ro'yxatdan o'tish" })
+const t = useT()
+useSeoMeta({ title: () => t('common.register') })
 
 const auth = useAuthStore()
 
@@ -15,7 +16,7 @@ const showPassword = ref(false)
 async function submit() {
   errorMessage.value = ''
   if (form.password !== form.password_confirmation) {
-    errorMessage.value = 'Parollar mos kelmadi.'
+    errorMessage.value = t('auth.passwordsMismatch')
     return
   }
   loading.value = true
@@ -37,15 +38,15 @@ const inputClass =
 <template>
   <div class="container-page flex justify-center py-10 md:py-16">
     <form class="w-full max-w-md rounded-lg border border-line bg-surface p-6 md:p-8" @submit.prevent="submit">
-      <h1 class="text-h2">Ro'yxatdan o'tish</h1>
+      <h1 class="text-h2">{{ t('common.register') }}</h1>
 
       <label class="mt-6 block">
-        <span class="text-small font-medium text-ink-700">Ism va familiya</span>
+        <span class="text-small font-medium text-ink-700">{{ t('common.fullName') }}</span>
         <input v-model="form.name" type="text" autocomplete="name" required maxlength="255" :class="inputClass" />
       </label>
 
       <label class="mt-4 block">
-        <span class="text-small font-medium text-ink-700">Telefon raqami</span>
+        <span class="text-small font-medium text-ink-700">{{ t('common.phoneNumber') }}</span>
         <input
           v-model="form.phone"
           type="tel"
@@ -58,7 +59,7 @@ const inputClass =
       </label>
 
       <label class="mt-4 block">
-        <span class="text-small font-medium text-ink-700">Parol (kamida 8 belgi)</span>
+        <span class="text-small font-medium text-ink-700">{{ t('auth.passwordMin') }}</span>
         <div class="relative mt-1">
           <input
             v-model="form.password"
@@ -71,7 +72,7 @@ const inputClass =
           <button
             type="button"
             class="absolute inset-y-0 right-0 grid w-12 place-items-center text-ink-500 transition-colors hover:text-ink-900"
-            :aria-label="showPassword ? 'Parolni yashirish' : 'Parolni ko\'rsatish'"
+            :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')"
             @click="showPassword = !showPassword"
           >
             <component :is="showPassword ? EyeOff : Eye" class="size-5" aria-hidden="true" />
@@ -80,7 +81,7 @@ const inputClass =
       </label>
 
       <label class="mt-4 block">
-        <span class="text-small font-medium text-ink-700">Parolni tasdiqlang</span>
+        <span class="text-small font-medium text-ink-700">{{ t('auth.confirmPassword') }}</span>
         <div class="relative mt-1">
           <input
             v-model="form.password_confirmation"
@@ -93,7 +94,7 @@ const inputClass =
           <button
             type="button"
             class="absolute inset-y-0 right-0 grid w-12 place-items-center text-ink-500 transition-colors hover:text-ink-900"
-            :aria-label="showPassword ? 'Parolni yashirish' : 'Parolni ko\'rsatish'"
+            :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')"
             @click="showPassword = !showPassword"
           >
             <component :is="showPassword ? EyeOff : Eye" class="size-5" aria-hidden="true" />
@@ -110,12 +111,12 @@ const inputClass =
         :disabled="loading"
         class="btn-press mt-6 h-12 w-full rounded-lg bg-brand-600 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
       >
-        {{ loading ? 'Yuborilmoqda...' : "Ro'yxatdan o'tish" }}
+        {{ loading ? t('auth.submitting') : t('common.register') }}
       </button>
 
       <p class="mt-4 text-center text-small text-ink-500">
-        Hisobingiz bormi?
-        <NuxtLink to="/login" class="font-semibold text-brand-700 hover:text-brand-500">Kirish</NuxtLink>
+        {{ t('auth.haveAccount') }}
+        <NuxtLink to="/login" class="font-semibold text-brand-700 hover:text-brand-500">{{ t('common.login') }}</NuxtLink>
       </p>
     </form>
   </div>

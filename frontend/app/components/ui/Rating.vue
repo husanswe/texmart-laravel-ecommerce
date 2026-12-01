@@ -23,7 +23,7 @@ const fills = computed(() =>
     <span
       class="inline-flex items-center gap-0.5"
       role="img"
-      :aria-label="`Reyting: ${value.toFixed(1)} / 5`"
+      :aria-label="tr('ui.rating', { value: value.toFixed(1) })"
     >
       <span
         v-for="(fill, i) in fills"

@@ -14,6 +14,7 @@ withDefaults(
 )
 
 const locale = useLocaleStore()
+const t = useT()
 
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
@@ -58,8 +59,13 @@ function toggle() {
 }
 
 function choose(value: Locale) {
+  const changed = value !== locale.current
   locale.set(value)
   close()
+  // Product and category names come from the API in the chosen language, so
+  // everything already fetched is fetched again. Interface text needs nothing:
+  // it re-renders from the locale store on its own.
+  if (changed) refreshNuxtData()
   // Send focus back to the trigger so keyboard users are not dropped at the
   // top of the document when the panel unmounts.
   nextTick(() => trigger.value?.focus())
@@ -85,7 +91,7 @@ function onKeydown(event: KeyboardEvent) {
     trigger.value?.focus()
     return
   }
-  // Arrow keys move between the two options once inside the panel.
+  // Arrow keys move between the options once inside the panel.
   if (!open.value || !['ArrowDown', 'ArrowUp'].includes(event.key)) return
   const items = Array.from(panel.value?.querySelectorAll<HTMLElement>('[role="radio"]') ?? [])
   if (items.length === 0) return
@@ -157,7 +163,7 @@ onBeforeUnmount(stopAfterEach)
       aria-haspopup="true"
       :aria-expanded="open"
       :aria-controls="open ? panelId : undefined"
-      :aria-label="compact ? `Tilni tanlang — ${locale.label}` : undefined"
+      :aria-label="compact ? t('locale.chooseCurrent', { current: locale.label }) : undefined"
       @click="toggle"
     >
       <FlagIcon :locale="locale.current" :class="compact ? 'h-4 w-6' : 'h-3.5 w-5'" />
@@ -181,7 +187,7 @@ onBeforeUnmount(stopAfterEach)
         class="fixed z-[60] w-52 rounded-lg border border-line bg-surface p-2 shadow-float"
         :style="{ top: `${panelPos.top}px`, right: `${panelPos.right}px` }"
         role="radiogroup"
-        aria-label="Tilni tanlang"
+        :aria-label="t('locale.choose')"
       >
         <!-- Caret connecting the panel to the button -->
         <span
@@ -189,7 +195,7 @@ onBeforeUnmount(stopAfterEach)
           aria-hidden="true"
         />
 
-        <p class="px-2 pt-1 pb-2 text-small font-semibold text-ink-900">Tilni tanlang</p>
+        <p class="px-2 pt-1 pb-2 text-small font-semibold text-ink-900">{{ t('locale.choose') }}</p>
 
         <button
           v-for="option in LOCALE_OPTIONS"

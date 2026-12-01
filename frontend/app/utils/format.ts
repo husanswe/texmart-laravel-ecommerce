@@ -4,11 +4,15 @@
  * same way.
  */
 
+/** The currency word after a price, per language. */
+const SUM_SUFFIX = { uz: "so'm", ru: 'сум', en: 'UZS' } as const
+
 /** A narrow no-break space (U+202F): the thousands separator used site-wide. */
 const NNBSP = ' '
 
 /**
- * Format an integer so'm amount: `2399000` → `2 399 000 so'm`.
+ * Format an integer so'm amount: `2399000` → `2 399 000 so'm` (`сум` in Russian,
+ * `UZS` in English).
  *
  * Grouping uses a narrow no-break space so a price never wraps mid-number.
  * Pass `withSuffix: false` for contexts that print the unit themselves, such as
@@ -27,7 +31,7 @@ export function formatSum(value: number, options: { withSuffix?: boolean } = {})
     grouped += digits[i]
   }
 
-  return `${sign}${grouped}${withSuffix ? ` so'm` : ''}`
+  return `${sign}${grouped}${withSuffix ? ` ${SUM_SUFFIX[currentLocale()]}` : ''}`
 }
 
 /** Format a plain integer with the same grouping but no unit: `1240` → `1 240`. */
@@ -44,26 +48,18 @@ export function formatDiscount(price: number, oldPrice?: number): string | null 
   return `-${Math.round(((oldPrice - price) / oldPrice) * 100)}%`
 }
 
-const MONTHS_UZ = [
-  'yanvar',
-  'fevral',
-  'mart',
-  'aprel',
-  'may',
-  'iyun',
-  'iyul',
-  'avgust',
-  'sentabr',
-  'oktabr',
-  'noyabr',
-  'dekabr',
-]
+const MONTHS = {
+  uz: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
+  // Genitive, as Russian writes a date: "15 августа".
+  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+} as const
 
-/** Format an ISO date as `15 avgust 2026`. */
+/** Format an ISO date as `15 avgust 2026` (`15 августа 2026`, `15 August 2026`). */
 export function formatDate(iso: string): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return iso
-  return `${date.getDate()} ${MONTHS_UZ[date.getMonth()]} ${date.getFullYear()}`
+  return `${date.getDate()} ${MONTHS[currentLocale()][date.getMonth()]} ${date.getFullYear()}`
 }
 
 /**

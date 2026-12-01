@@ -2,10 +2,11 @@
   import { CreditCard, ShieldCheck, Store, Truck } from '@lucide/vue'
   import { listCategories } from '~/repositories/categoryRepo'
 
+  const t = useT()
+
   useSeoMeta({
-    title: 'Maishiy texnika va elektronika',
-    description:
-      "Texmart — smartfonlar, noutbuklar, televizorlar, sovutgichlar va maishiy texnika. Muddatli to'lov 24 oygacha, O'zbekiston bo'ylab yetkazib berish.",
+    title: () => t('home.title'),
+    description: () => t('home.description'),
   })
 
   const { data: rawCategories} = await useAsyncData('homepage-categories', () => useApi('/categories'), {
@@ -18,12 +19,12 @@
   })
 
 
-  const TRUST = [
-    { icon: ShieldCheck, title: 'Rasmiy kafolat', body: 'Barcha mahsulotlarga ishlab chiqaruvchi kafolati' },
-    { icon: Truck, title: 'Tez yetkazib berish', body: "O'zbekiston bo'ylab 1–3 kun ichida" },
-    { icon: CreditCard, title: "Muddatli to'lov", body: "24 oygacha, boshlang'ich to'lovsiz" },
-    { icon: Store, title: '30 ta do‘kon', body: 'Buyurtmani do‘kondan olib ketish mumkin' },
-  ]
+  const TRUST = computed(() => [
+    { icon: ShieldCheck, title: t('trust.warranty'), body: t('trust.warrantyBody') },
+    { icon: Truck, title: t('trust.delivery'), body: t('trust.deliveryBody') },
+    { icon: CreditCard, title: t('trust.installment'), body: t('trust.installmentBody') },
+    { icon: Store, title: t('trust.stores'), body: t('trust.storesBody') },
+  ])
 </script>
 
 <template>
@@ -31,17 +32,17 @@
     <!-- The page needs a first-level heading for search engines and screen
          readers. It is visually hidden rather than rendered as a hero, because
          the home page leads with the category grid by design. -->
-    <h1 class="sr-only">Texmart — maishiy texnika va elektronika onlayn do'koni</h1>
+    <h1 class="sr-only">{{ t('home.h1') }}</h1>
 
     <!-- ── Category grid ────────────────────────────────────────────────── -->
     <section>
       <div class="mb-4 flex items-baseline justify-between gap-4">
-        <h2 class="text-h2-m md:text-h2">Kategoriyalar</h2>
+        <h2 class="text-h2-m md:text-h2">{{ t('common.categories') }}</h2>
         <NuxtLink
           to="/catalog"
           class="shrink-0 text-small font-semibold text-brand-700 transition-colors hover:text-brand-500"
         >
-          Hammasini ko‘rish →
+          {{ t('home.seeAll') }}
         </NuxtLink>
       </div>
 
@@ -55,7 +56,7 @@
       <ul
         class="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
       >
-        <li v-for="item in TRUST" :key="item.title" class="flex gap-3 bg-surface p-5">
+        <li v-for="(item, i) in TRUST" :key="i" class="flex gap-3 bg-surface p-5">
           <component :is="item.icon" class="size-6 shrink-0 text-brand-500" aria-hidden="true" />
           <div class="min-w-0">
             <h3 class="text-h3-m md:text-h3">{{ item.title }}</h3>

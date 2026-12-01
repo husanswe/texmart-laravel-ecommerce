@@ -2,6 +2,8 @@
 import { Minus, Plus, Trash2 } from '@lucide/vue'
 
 const cart = useCartStore()
+const t = useT()
+useSeoMeta({ title: () => t('common.cart') })
 const headers = () => ({ 'X-Cart-Token': localStorage.getItem('cart_token') ?? '' })
 
 const { data, pending, error, refresh } = await useAsyncData(
@@ -49,14 +51,14 @@ async function remove(item: any) {
 
 <template>
   <div class="container-page py-6 md:py-8">
-    <h1 class="text-h2 mb-6">Savatcha</h1>
+    <h1 class="text-h2 mb-6">{{ t('common.cart') }}</h1>
 
-    <div v-if="pending && !data" class="py-10 text-center text-ink-500">Yuklanmoqda...</div>
-    <div v-else-if="error" class="py-10 text-center text-red-500">Xatolik yuz berdi.</div>
+    <div v-if="pending && !data" class="py-10 text-center text-ink-500">{{ t('common.loading') }}</div>
+    <div v-else-if="error" class="py-10 text-center text-red-500">{{ t('common.error') }}</div>
 
     <div v-else-if="items.length === 0" class="py-10 text-center text-ink-500">
-      Savatchangiz bo'sh.
-      <NuxtLink to="/catalog" class="mt-3 block font-semibold text-brand-700">Xarid qilishni boshlash →</NuxtLink>
+      {{ t('cart.empty') }}
+      <NuxtLink to="/catalog" class="mt-3 block font-semibold text-brand-700">{{ t('cart.startShopping') }}</NuxtLink>
     </div>
 
     <p v-if="qtyError" class="mb-4 rounded-md bg-red-50 px-3 py-2 text-small text-red-600" role="alert">
@@ -90,11 +92,11 @@ async function remove(item: any) {
             >
               {{ item.name }} {{ item.variant_name }}
             </NuxtLink>
-            <p class="mt-1 text-small break-all text-ink-500">Mahsulot kodi: {{ item.sku }}</p>
+            <p class="mt-1 text-small break-all text-ink-500">{{ t('cart.sku', { sku: item.sku }) }}</p>
           </div>
 
           <div class="flex items-center justify-between gap-4 sm:justify-end">
-            <button class="p-2 text-ink-500 hover:text-red-500" aria-label="O'chirish" @click="remove(item)">
+            <button class="p-2 text-ink-500 hover:text-red-500" :aria-label="t('cart.remove')" @click="remove(item)">
               <Trash2 class="size-5" />
             </button>
 
@@ -102,7 +104,7 @@ async function remove(item: any) {
               <button
                 class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
                 :disabled="item.quantity <= 1"
-                aria-label="Kamaytirish"
+                :aria-label="t('cart.decrease')"
                 @click="changeQty(item, item.quantity - 1)"
               >
                 <Minus class="size-4" />
@@ -111,7 +113,7 @@ async function remove(item: any) {
               <button
                 class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
                 :disabled="item.quantity >= item.stock"
-                aria-label="Ko'paytirish"
+                :aria-label="t('cart.increase')"
                 @click="changeQty(item, item.quantity + 1)"
               >
                 <Plus class="size-4" />
@@ -123,19 +125,19 @@ async function remove(item: any) {
 
       <!-- Summary -->
       <aside class="h-fit rounded-lg border border-line bg-surface p-5">
-        <h2 class="text-h3 mb-4">Sizning savatchangiz</h2>
+        <h2 class="text-h3 mb-4">{{ t('cart.summary') }}</h2>
         <div v-for="item in items" :key="item.id" class="mb-4 border-b border-line pb-4 text-small">
-          <p class="font-medium">{{ item.name }} {{ item.variant_name }} ({{ item.quantity }} dona)</p>
+          <p class="font-medium">{{ item.name }} {{ item.variant_name }} ({{ t('cart.pieces', { n: item.quantity }) }})</p>
           <p class="mt-1 flex justify-between text-ink-500">
-            <span>Narx</span><span class="tabular-nums">{{ formatSum(item.line_total) }}</span>
+            <span>{{ t('common.price') }}</span><span class="tabular-nums">{{ formatSum(item.line_total) }}</span>
           </p>
         </div>
         <p class="mb-4 flex justify-between font-semibold">
-          <span>Jami:</span><span class="tabular-nums">{{ formatSum(total) }}</span>
+          <span>{{ t('cart.totalColon') }}</span><span class="tabular-nums">{{ formatSum(total) }}</span>
         </p>
         <NuxtLink to="/checkout"
           class="btn-press block w-full rounded-lg bg-brand-600 py-3 text-center font-medium text-white hover:bg-brand-700">
-          Rasmiylashtirish
+          {{ t('cart.checkout') }}
         </NuxtLink>
       </aside>
     </div>

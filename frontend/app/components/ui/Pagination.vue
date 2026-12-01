@@ -30,12 +30,12 @@ const pages = computed<(number | null)[]>(() => {
 </script>
 
 <template>
-  <nav v-if="totalPages > 1" aria-label="Sahifalar" class="flex items-center justify-center gap-1">
+  <nav v-if="totalPages > 1" :aria-label="tr('common.pages')" class="flex items-center justify-center gap-1">
     <button
       type="button"
       class="grid size-10 place-items-center rounded-md border border-line bg-surface text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700 disabled:cursor-not-allowed disabled:text-ink-300 disabled:hover:border-line"
       :disabled="page <= 1"
-      aria-label="Oldingi sahifa"
+      :aria-label="tr('common.prevPage')"
       @click="$emit('update:page', page - 1)"
     >
       <ChevronLeft class="size-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ const pages = computed<(number | null)[]>(() => {
       type="button"
       class="grid size-10 place-items-center rounded-md border border-line bg-surface text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700 disabled:cursor-not-allowed disabled:text-ink-300 disabled:hover:border-line"
       :disabled="page >= totalPages"
-      aria-label="Keyingi sahifa"
+      :aria-label="tr('common.nextPage')"
       @click="$emit('update:page', page + 1)"
     >
       <ChevronRight class="size-4" aria-hidden="true" />

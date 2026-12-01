@@ -1,12 +1,9 @@
 import type { CartLine } from '~/types'
 
-import type { Locale } from '~/stores/locale'
-
 const KEYS = {
   cart: 'texmart:cart',
   favorites: 'texmart:favorites',
   compare: 'texmart:compare',
-  locale: 'texmart:locale',
 } as const
 
 function read<T>(key: string, fallback: T): T {
@@ -28,7 +25,8 @@ function write(key: string, value: unknown) {
 }
 
 /**
- * Cart, favorites and compare survive a refresh.
+ * Cart, favorites and compare survive a refresh. (The language is a cookie —
+ * see stores/locale.ts — so the server can render in it.)
  *
  * Rehydration deliberately waits for `app:suspense:resolve` — the stores are
  * empty during SSR and through hydration, so the server and client markup agree.
@@ -39,17 +37,14 @@ export default defineNuxtPlugin((nuxtApp) => {
   const cart = useCartStore()
   const favorites = useFavoritesStore()
   const compare = useCompareStore()
-  const locale = useLocaleStore()
 
   nuxtApp.hook('app:suspense:resolve', () => {
     cart.hydrate(read<CartLine[]>(KEYS.cart, []))
     favorites.hydrate(read<number[]>(KEYS.favorites, []))
     compare.hydrate(read<number[]>(KEYS.compare, []))
-    locale.hydrate(read<Locale>(KEYS.locale, 'uz'))
 
     watch(() => cart.lines, (v) => write(KEYS.cart, v), { deep: true })
     watch(() => favorites.ids, (v) => write(KEYS.favorites, v), { deep: true })
     watch(() => compare.ids, (v) => write(KEYS.compare, v), { deep: true })
-    watch(() => locale.current, (v) => write(KEYS.locale, v))
   })
 })

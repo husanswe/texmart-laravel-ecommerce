@@ -11,6 +11,7 @@ const props = defineProps<{
   }
 }>()
 
+const t = useT()
 const image = computed(() => props.product.images?.[0]?.url)
 </script>
 
@@ -28,12 +29,12 @@ const image = computed(() => props.product.images?.[0]?.url)
           loading="lazy"
           class="h-full w-full object-contain"
         />
-        <span v-else class="text-small text-ink-300">Rasm yo'q</span>
+        <span v-else class="text-small text-ink-300">{{ t('common.noImage') }}</span>
       </div>
 
       <p class="mt-3 font-semibold text-ink-900 tnum">{{ formatSum(product.price) }}</p>
       <h3 class="mt-1 line-clamp-2 text-small text-ink-700">{{ product.name }}</h3>
-      <p v-if="product.brand" class="mt-1 text-[12px] text-ink-500">Brend: {{ product.brand.name }}</p>
+      <p v-if="product.brand" class="mt-1 text-[12px] text-ink-500">{{ t('product.brandLine', { name: product.brand.name }) }}</p>
     </NuxtLink>
   </div>
 </template>

@@ -2,6 +2,8 @@
 import type { Category } from '~/types'
 
 defineProps<{ category: Category }>()
+
+const t = useT()
 </script>
 
 <template>
@@ -15,7 +17,7 @@ defineProps<{ category: Category }>()
       {{ category.name }}
     </h3>
     <p class="mt-1 text-small text-ink-500 tnum sm:pr-18">
-      {{ category.products_count ?? 0 }} ta mahsulot
+      {{ t('common.productCount', { n: category.products_count ?? 0 }) }}
     </p>
 
     <!-- Category icon (Tabler, via CategoryIcon).

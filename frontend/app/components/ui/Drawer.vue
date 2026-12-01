@@ -45,7 +45,7 @@ useOverlay(isOpen, panel, close)
             <button
               type="button"
               class="-mr-1.5 grid size-9 shrink-0 place-items-center rounded-md text-ink-500 transition-colors hover:bg-canvas hover:text-ink-900"
-              aria-label="Yopish"
+              :aria-label="tr('ui.close')"
               @click="close"
             >
               <X class="size-5" aria-hidden="true" />

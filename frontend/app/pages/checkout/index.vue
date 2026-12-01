@@ -5,7 +5,8 @@ import type { CartSummary, Order } from '~/types'
 // Orders are tied to an account on the backend, so guests are sent to /login
 // and brought back here afterwards; the guest cart merges into the account.
 definePageMeta({ middleware: 'auth' })
-useSeoMeta({ title: 'Rasmiylashtirish', robots: 'noindex, nofollow' })
+const t = useT()
+useSeoMeta({ title: () => t('checkout.crumb'), robots: 'noindex, nofollow' })
 
 const auth = useAuthStore()
 const cartStore = useCartStore()
@@ -61,19 +62,19 @@ watch(
 
 function validatePhone(value: string): string {
   const trimmed = value.trim()
-  if (!trimmed) return 'Telefon raqamini kiriting'
+  if (!trimmed) return t('checkout.phoneRequired')
   const digits = trimmed.replace(/\D/g, '')
   if (digits.length < 9 || trimmed.length > 20) {
-    return "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67"
+    return t('checkout.phoneInvalid')
   }
   return ''
 }
 
 function validateAddress(value: string): string {
   const trimmed = value.trim()
-  if (!trimmed) return 'Yetkazib berish manzilini kiriting'
-  if (trimmed.length < 10) return "Manzilni to'liqroq yozing: shahar, ko'cha, uy va xonadon"
-  if (trimmed.length > 255) return 'Manzil 255 ta belgidan oshmasligi kerak'
+  if (!trimmed) return t('checkout.addressRequired')
+  if (trimmed.length < 10) return t('checkout.addressShort')
+  if (trimmed.length > 255) return t('checkout.addressLong')
   return ''
 }
 
@@ -120,12 +121,12 @@ async function placeOrder() {
   <div class="container-page py-6 md:py-8">
     <UiBreadcrumb
       :items="[
-        { label: 'Bosh sahifa', to: '/' },
-        { label: 'Savatcha', to: '/cart' },
-        { label: 'Rasmiylashtirish' },
+        { label: t('common.home'), to: '/' },
+        { label: t('common.cart'), to: '/cart' },
+        { label: t('checkout.crumb') },
       ]"
     />
-    <h1 class="mt-4 mb-6 text-h2-m md:text-h2">Buyurtmani rasmiylashtirish</h1>
+    <h1 class="mt-4 mb-6 text-h2-m md:text-h2">{{ t('checkout.heading') }}</h1>
 
     <!-- Loading -->
     <div v-if="pending && !cart" class="grid gap-6 lg:grid-cols-[1fr_360px]">
@@ -134,34 +135,34 @@ async function placeOrder() {
     </div>
 
     <div v-else-if="cartError" class="rounded-lg border border-line bg-surface p-6 text-body text-out">
-      Savatchani yuklab bo'lmadi. Sahifani yangilab ko'ring.
+      {{ t('checkout.cartLoadError') }}
     </div>
 
     <!-- Nothing to order -->
     <UiEmptyState
       v-else-if="isEmpty"
       :icon="ShoppingBag"
-      title="Savatchangiz bo'sh"
-      description="Rasmiylashtirish uchun avval mahsulot tanlang."
+      :title="t('checkout.emptyTitle')"
+      :description="t('checkout.emptyDescription')"
     >
-      <UiButton to="/catalog">Katalogga o'tish</UiButton>
+      <UiButton to="/catalog">{{ t('common.toCatalog') }}</UiButton>
     </UiEmptyState>
 
     <form v-else class="grid gap-6 lg:grid-cols-[1fr_360px]" novalidate @submit.prevent="placeOrder">
       <!-- ── Left: details ───────────────────────────────────────────── -->
       <div class="space-y-6">
         <section class="rounded-lg border border-line bg-surface p-5 sm:p-6">
-          <h2 class="mb-4 text-h3-m md:text-h3">1. Aloqa ma'lumotlari</h2>
+          <h2 class="mb-4 text-h3-m md:text-h3">{{ t('checkout.contactSection') }}</h2>
           <div class="grid gap-4 sm:grid-cols-2">
             <UiInput
               :model-value="auth.user?.name ?? ''"
-              label="Ism va familiya"
-              hint="Profilingizdan olindi"
+              :label="t('common.fullName')"
+              :hint="t('checkout.fromProfile')"
               disabled
             />
             <UiInput
               v-model="form.phone"
-              label="Telefon raqami"
+              :label="t('common.phoneNumber')"
               type="tel"
               inputmode="tel"
               autocomplete="tel"
@@ -169,34 +170,33 @@ async function placeOrder() {
               required
               numeric
               :error="touched.phone ? errors.phone || undefined : undefined"
-              hint="Buyurtmani tasdiqlash uchun qo'ng'iroq qilamiz"
+              :hint="t('checkout.phoneHint')"
               @focusout="touched.phone = true"
             />
           </div>
         </section>
 
         <section class="rounded-lg border border-line bg-surface p-5 sm:p-6">
-          <h2 class="mb-4 text-h3-m md:text-h3">2. Yetkazib berish manzili</h2>
+          <h2 class="mb-4 text-h3-m md:text-h3">{{ t('checkout.addressSection') }}</h2>
           <UiInput
             v-model="form.address"
-            label="Manzil"
+            :label="t('checkout.address')"
             autocomplete="street-address"
-            placeholder="Toshkent, Chilonzor tumani, 5-kvartal, 12-uy, 34-xonadon"
+            :placeholder="t('checkout.addressPlaceholder')"
             required
             :error="touched.address ? errors.address || undefined : undefined"
-            hint="Shahar, tuman, ko'cha, uy va xonadon raqami"
+            :hint="t('checkout.addressHint')"
             @focusout="touched.address = true"
           />
           <p class="mt-4 text-small text-ink-500">
-            Yetkazib berish O'zbekiston bo'ylab 1–3 kun ichida. Narxi va to'lov usuli operator
-            buyurtmani tasdiqlaganda kelishiladi.
+            {{ t('checkout.deliveryNote') }}
           </p>
         </section>
       </div>
 
       <!-- ── Right: summary ──────────────────────────────────────────── -->
       <aside class="h-fit rounded-lg border border-line bg-surface p-5 lg:sticky lg:top-24">
-        <h2 class="mb-4 text-h3-m md:text-h3">Buyurtmangiz</h2>
+        <h2 class="mb-4 text-h3-m md:text-h3">{{ t('checkout.yourOrder') }}</h2>
 
         <ul class="divide-y divide-line">
           <li v-for="item in items" :key="item.id" class="flex items-center gap-3 py-3">
@@ -232,15 +232,15 @@ async function placeOrder() {
 
         <dl class="mt-4 space-y-2 border-t border-line pt-4 text-body">
           <div class="flex justify-between text-ink-500">
-            <dt>Mahsulotlar</dt>
+            <dt>{{ t('common.products') }}</dt>
             <dd class="tnum">{{ formatSum(total) }}</dd>
           </div>
           <div class="flex justify-between text-ink-500">
-            <dt>Yetkazib berish</dt>
-            <dd>Kelishiladi</dd>
+            <dt>{{ t('checkout.delivery') }}</dt>
+            <dd>{{ t('checkout.byAgreement') }}</dd>
           </div>
           <div class="flex justify-between text-h3-m font-bold text-ink-900 md:text-h3">
-            <dt>Jami</dt>
+            <dt>{{ t('common.total') }}</dt>
             <dd class="tnum">{{ formatSum(total) }}</dd>
           </div>
         </dl>
@@ -261,14 +261,13 @@ async function placeOrder() {
           :loading="submitting"
           :disabled="items.length === 0"
         >
-          Buyurtma berish
+          {{ t('checkout.placeOrder') }}
         </UiButton>
         <p class="mt-3 text-center text-small text-ink-500">
-          Tugmani bosish orqali
-          <NuxtLink to="/oferta" class="text-brand-700 underline-offset-2 hover:underline">
-            ommaviy oferta
-          </NuxtLink>
-          shartlariga rozilik bildirasiz.
+          {{ t('checkout.termsBefore') }}
+          <NuxtLink to="/oferta" class="text-brand-700 underline-offset-2 hover:underline">{{
+            t('checkout.termsLink')
+          }}</NuxtLink>{{ t('checkout.termsAfter') }}
         </p>
       </aside>
     </form>

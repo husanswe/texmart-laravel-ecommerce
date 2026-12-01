@@ -2,6 +2,7 @@
 
     import { ChevronLeft, ChevronRight } from '@lucide/vue'
     const cart = useCartStore()
+    const t = useT()
     const route = useRoute()
     const productSlug = computed(() => route.params.slug as string)
 
@@ -15,6 +16,8 @@
       const val = unref(rawData)
       return (val as any)?.data ?? val
     })
+
+    useSeoMeta({ title: () => product.value?.name })
 
     const selectedImageIndex = ref(0)
 
@@ -53,11 +56,11 @@
 <template>
   <div class="container-page py-6 md:py-8">
     <div v-if="pending" class="py-10 text-center text-ink-500">
-      Mahsulot ma'lumotlari yuklanmoqda...
+      {{ t('product.loading') }}
     </div>
 
     <div v-else-if="error" class="py-10 text-center text-red-500">
-      Xatolik yuz berdi: {{ error.message }}
+      {{ t('common.errorWith', { message: error.message }) }}
     </div>
 
     <div v-else-if="product" class="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -79,7 +82,7 @@
           <button
             type="button"
             class="absolute left-3 md:-left-5 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink-700 shadow-sm transition hover:bg-white hover:text-brand-600"
-            aria-label="Oldingi rasm"
+            :aria-label="t('product.prevImage')"
             @click="prevImage"
           >
             <ChevronLeft class="size-5" />
@@ -87,7 +90,7 @@
           <button
             type="button"
             class="absolute right-3 md:-right-5 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink-700 shadow-sm transition hover:bg-white hover:text-brand-600"
-            aria-label="Keyingi rasm"
+            :aria-label="t('product.nextImage')"
             @click="nextImage"
           >
             <ChevronRight class="size-5" />
@@ -103,7 +106,7 @@
             :alt="product.name"
             class="h-full w-full object-contain"
           />
-          <span v-else class="text-ink-500">Mahsulot rasmi yo'q</span>
+          <span v-else class="text-ink-500">{{ t('product.noImage') }}</span>
         </div>
 
         <div v-if="product.images && product.images.length > 1" class="flex gap-3 overflow-x-auto pb-2">
@@ -135,7 +138,7 @@
           @click="cart.addToServer(product.productVariant[0].id, product.id)"
           class="btn-press w-full rounded-lg bg-brand-600 py-3 font-medium text-white transition hover:bg-brand-700 sm:w-auto sm:px-6"
         >
-          Savatga qo'shish
+          {{ t('product.addToCart') }}
         </button>
       </div>
     </div>

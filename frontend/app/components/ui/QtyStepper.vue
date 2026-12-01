@@ -10,8 +10,10 @@ const props = withDefaults(
     size?: 'sm' | 'md'
     label?: string
   }>(),
-  { min: 1, max: 99, size: 'md', label: 'Miqdor' },
+  { min: 1, max: 99, size: 'md', label: undefined },
 )
+
+const name = computed(() => props.label ?? tr('ui.quantity'))
 
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
 
@@ -35,7 +37,7 @@ function onInput(event: Event) {
       class="grid h-full place-items-center rounded-l-md text-ink-700 transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:text-ink-300 disabled:hover:bg-transparent"
       :class="size === 'sm' ? 'w-9' : 'w-11'"
       :disabled="modelValue <= min"
-      :aria-label="`${label}ni kamaytirish`"
+      :aria-label="tr('ui.decrease', { label: name })"
       @click="set(modelValue - 1)"
     >
       <Minus class="size-4" aria-hidden="true" />
@@ -45,7 +47,7 @@ function onInput(event: Event) {
       :value="modelValue"
       type="text"
       inputmode="numeric"
-      :aria-label="label"
+      :aria-label="name"
       class="h-full w-10 border-x border-line bg-transparent text-center text-body font-semibold text-ink-900 outline-none tnum focus-visible:bg-brand-50"
       @input="onInput"
     />
@@ -55,7 +57,7 @@ function onInput(event: Event) {
       class="grid h-full place-items-center rounded-r-md text-ink-700 transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:text-ink-300 disabled:hover:bg-transparent"
       :class="size === 'sm' ? 'w-9' : 'w-11'"
       :disabled="modelValue >= max"
-      :aria-label="`${label}ni oshirish`"
+      :aria-label="tr('ui.increase', { label: name })"
       @click="set(modelValue + 1)"
     >
       <Plus class="size-4" aria-hidden="true" />

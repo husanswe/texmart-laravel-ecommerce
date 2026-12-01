@@ -5,13 +5,14 @@ const cart = useCartStore()
 const favorites = useFavoritesStore()
 const auth = useAuthStore()
 const route = useRoute()
+const t = useT()
 
 const items = computed(() => [
-  { label: 'Bosh sahifa', to: '/', icon: House, count: 0 },
-  { label: 'Katalog', to: '/catalog', icon: LayoutGrid, count: 0 },
-  { label: 'Savatcha', to: '/cart', icon: ShoppingBag, count: cart.count },
-  { label: 'Sevimlilar', to: '/favorites', icon: Heart, count: favorites.count },
-  { label: 'Profil', to: auth.isLoggedIn ? '/cabinet' : '/login', icon: User, count: 0 },
+  { label: t('common.home'), to: '/', icon: House, count: 0 },
+  { label: t('common.catalog'), to: '/catalog', icon: LayoutGrid, count: 0 },
+  { label: t('common.cart'), to: '/cart', icon: ShoppingBag, count: cart.count },
+  { label: t('common.favoritesShort'), to: '/favorites', icon: Heart, count: favorites.count },
+  { label: t('common.profile'), to: auth.isLoggedIn ? '/cabinet' : '/login', icon: User, count: 0 },
 ])
 
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
@@ -21,7 +22,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
   <nav
     class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface lg:hidden"
     style="padding-bottom: env(safe-area-inset-bottom)"
-    aria-label="Asosiy navigatsiya"
+    :aria-label="t('tabbar.label')"
   >
     <ul class="flex h-14 items-stretch">
       <li v-for="item in items" :key="item.to" class="flex-1">

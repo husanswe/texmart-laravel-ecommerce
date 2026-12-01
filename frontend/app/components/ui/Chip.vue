@@ -20,7 +20,7 @@ withDefaults(
     disabled: false,
     unavailable: false,
     as: 'button',
-    removeLabel: 'Olib tashlash',
+    removeLabel: undefined,
   },
 )
 
@@ -49,7 +49,7 @@ defineEmits<{ select: []; remove: [] }>()
       v-if="removable"
       type="button"
       class="-mr-1 grid size-5 place-items-center rounded-sm text-ink-500 transition-colors hover:bg-canvas hover:text-ink-900"
-      :aria-label="removeLabel"
+      :aria-label="removeLabel ?? tr('ui.remove')"
       @click.stop="$emit('remove')"
     >
       <X class="size-3.5" aria-hidden="true" />

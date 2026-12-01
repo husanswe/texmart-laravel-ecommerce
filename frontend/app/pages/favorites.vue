@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Heart } from '@lucide/vue'
 
-useSeoMeta({ title: 'Tanlanganlar' })
+const t = useT()
+useSeoMeta({ title: () => t('common.favorites') })
 
 const favorites = useFavoritesStore()
 
@@ -27,19 +28,19 @@ const products = computed<any[]>(() =>
 <template>
   <div class="container-page py-6 md:py-8">
     <div class="mb-6 flex items-baseline justify-between gap-4">
-      <h1 class="text-h2">Tanlanganlar</h1>
-      <span v-if="favorites.count" class="text-small text-ink-500 tnum">{{ favorites.count }} ta mahsulot</span>
+      <h1 class="text-h2">{{ t('common.favorites') }}</h1>
+      <span v-if="favorites.count" class="text-small text-ink-500 tnum">{{ t('common.productCount', { n: favorites.count }) }}</span>
     </div>
 
     <div v-if="favorites.count === 0" class="flex flex-col items-center py-16 text-center">
       <Heart class="size-12 text-ink-300" aria-hidden="true" />
-      <p class="mt-4 text-ink-700">Tanlangan mahsulotlar yo'q.</p>
-      <p class="mt-1 text-small text-ink-500">Mahsulot kartasidagi yurakchani bosing.</p>
-      <NuxtLink to="/catalog" class="mt-4 font-semibold text-brand-700 hover:text-brand-500">Katalogga o'tish →</NuxtLink>
+      <p class="mt-4 text-ink-700">{{ t('favorites.empty') }}</p>
+      <p class="mt-1 text-small text-ink-500">{{ t('favorites.hint') }}</p>
+      <NuxtLink to="/catalog" class="mt-4 font-semibold text-brand-700 hover:text-brand-500">{{ t('common.toCatalogArrow') }}</NuxtLink>
     </div>
 
-    <div v-else-if="pending && !data" class="py-10 text-center text-ink-500">Yuklanmoqda...</div>
-    <div v-else-if="error" class="py-10 text-center text-red-500">Xatolik yuz berdi.</div>
+    <div v-else-if="pending && !data" class="py-10 text-center text-ink-500">{{ t('common.loading') }}</div>
+    <div v-else-if="error" class="py-10 text-center text-red-500">{{ t('common.error') }}</div>
 
     <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
       <ProductCard v-for="product in products" :key="product.id" :product="product" />

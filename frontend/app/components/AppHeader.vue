@@ -8,6 +8,7 @@ const cart = useCartStore()
 const favorites = useFavoritesStore()
 const compare = useCompareStore()
 const auth = useAuthStore()
+const t = useT()
 
 const megaOpen = ref(false)
 const drawerOpen = ref(false)
@@ -84,11 +85,11 @@ onBeforeUnmount(() => {
 })
 
 const actions = computed(() => [
-  { label: 'Tanlanganlar', to: '/favorites', icon: Heart, count: favorites.count },
-  { label: 'Savatcha', to: '/cart', icon: ShoppingBag, count: cart.count },
-  { label: 'Taqqoslash', to: '/compare', icon: Scale, count: compare.count },
+  { label: t('common.favorites'), to: '/favorites', icon: Heart, count: favorites.count },
+  { label: t('common.cart'), to: '/cart', icon: ShoppingBag, count: cart.count },
+  { label: t('common.compare'), to: '/compare', icon: Scale, count: compare.count },
   {
-    label: auth.isLoggedIn ? (auth.user?.name.split(' ')[0] ?? 'Mening profilim') : 'Kirish',
+    label: auth.isLoggedIn ? (auth.user?.name.split(' ')[0] ?? t('common.myProfile')) : t('common.login'),
     to: auth.isLoggedIn ? '/cabinet' : '/login',
     icon: User,
     count: 0,
@@ -128,13 +129,13 @@ const actions = computed(() => [
         <button
           type="button"
           class="-ml-2 grid size-10 shrink-0 place-items-center rounded-md text-ink-700 transition-colors hover:bg-canvas lg:hidden"
-          aria-label="Menyuni ochish"
+          :aria-label="t('header.openMenu')"
           @click="drawerOpen = true"
         >
           <Menu class="size-6" aria-hidden="true" />
         </button>
 
-        <NuxtLink to="/" class="shrink-0" aria-label="Texmart — bosh sahifa">
+        <NuxtLink to="/" class="shrink-0" :aria-label="t('header.homeLink')">
           <TexmartLogo />
         </NuxtLink>
 
@@ -146,7 +147,7 @@ const actions = computed(() => [
             <template #icon>
               <component :is="megaOpen ? X : LayoutGrid" class="size-5" aria-hidden="true" />
             </template>
-            Mahsulotlar katalogi
+            {{ t('header.catalogButton') }}
           </UiButton>
         </div>
 
@@ -161,7 +162,7 @@ const actions = computed(() => [
           <a
             :href="PHONE_TEL"
             class="grid size-10 place-items-center rounded-md text-ink-700 transition-colors hover:bg-canvas hover:text-brand-600"
-            :aria-label="`Telefon: ${PHONE_DISPLAY}`"
+            :aria-label="t('header.phoneLabel', { phone: PHONE_DISPLAY })"
           >
             <Phone class="size-5" aria-hidden="true" />
           </a>
@@ -175,11 +176,11 @@ const actions = computed(() => [
              whatever the label does. -->
         <nav
           class="flex shrink-0 items-start gap-0.5 sm:gap-1 md:ml-auto xl:gap-2"
-          aria-label="Foydalanuvchi"
+          :aria-label="t('header.userNav')"
         >
           <NuxtLink
             v-for="action in actions"
-            :key="action.label"
+            :key="action.to"
             :to="action.to"
             class="relative hidden w-11 flex-col items-center gap-1 rounded-md py-1.5 text-ink-700 transition-colors hover:text-brand-600 sm:flex xl:w-auto xl:min-w-18 xl:px-1.5"
           >
@@ -216,7 +217,7 @@ const actions = computed(() => [
       :class="collapsed ? 'max-h-0' : 'max-h-14'"
     >
       <div class="container-page">
-        <nav aria-label="Kategoriyalar">
+        <nav :aria-label="t('common.categories')">
           <ul class="flex h-12 items-center gap-1 overflow-x-auto">
             <li v-for="category in categories" :key="category.id" class="shrink-0">
               <NuxtLink
@@ -234,8 +235,8 @@ const actions = computed(() => [
     <MegaMenu v-model="megaOpen" :categories="categories" />
 
     <!-- ── Mobile drawer ───────────────────────────────────────────────── -->
-    <UiDrawer v-model="drawerOpen" title="Mahsulotlar katalogi">
-      <nav aria-label="Kategoriyalar">
+    <UiDrawer v-model="drawerOpen" :title="t('header.catalogButton')">
+      <nav :aria-label="t('common.categories')">
         <ul class="space-y-0.5">
           <li v-for="category in categories" :key="category.id">
             <NuxtLink

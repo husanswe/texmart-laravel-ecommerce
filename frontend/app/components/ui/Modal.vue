@@ -55,7 +55,7 @@ const SIZE_CLASS = { sm: 'max-w-md', md: 'max-w-xl', lg: 'max-w-4xl' } as const
             <button
               type="button"
               class="-mr-1.5 -mt-1 grid size-9 shrink-0 place-items-center rounded-md text-ink-500 transition-colors hover:bg-canvas hover:text-ink-900"
-              aria-label="Yopish"
+              :aria-label="tr('ui.close')"
               @click="close"
             >
               <X class="size-5" aria-hidden="true" />

@@ -1,41 +1,48 @@
 import { defineStore } from 'pinia'
 
-export type Locale = 'uz' | 'ru'
+export type Locale = 'uz' | 'ru' | 'en'
+
+export const LOCALES: readonly Locale[] = ['uz', 'ru', 'en']
 
 export interface LocaleOption {
   value: Locale
   label: string
 }
 
-/** Order matches the switcher panel: Russian first, then Uzbek, as on idea.uz. */
+/** Order matches the switcher panel. Each language is named in itself. */
 export const LOCALE_OPTIONS: LocaleOption[] = [
   { value: 'ru', label: 'Русский' },
   { value: 'uz', label: "O'zbekcha" },
+  { value: 'en', label: 'English' },
 ]
 
+export const isLocale = (value: unknown): value is Locale =>
+  typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
+
 /**
- * The interface language. Content translation itself is the backend's job
- * (spatie/laravel-translatable); this store is only the chosen locale plus the
- * value `useApi` forwards to the API so it returns the right language.
+ * The interface language.
  *
- * It defaults to 'uz' and stays 'uz' through SSR and hydration; the persistence
- * plugin rehydrates the saved choice after mount, so the server and first
- * client render agree and there is no hydration mismatch.
+ * It lives in a cookie rather than localStorage because the server can read a
+ * cookie: the page is rendered in the visitor's language from the first byte,
+ * so there is no flash of Uzbek and no hydration mismatch. useApi forwards the
+ * same value to Laravel, which returns product and category content in it.
  */
 export const useLocaleStore = defineStore('locale', () => {
-  const current = ref<Locale>('uz')
+  const cookie = useCookie<string | null>('locale', {
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax',
+    default: () => 'uz',
+  })
+
+  const current = computed<Locale>(() => (isLocale(cookie.value) ? cookie.value : 'uz'))
 
   const label = computed(
     () => LOCALE_OPTIONS.find((o) => o.value === current.value)?.label ?? "O'zbekcha",
   )
 
   function set(locale: Locale) {
-    current.value = locale
+    cookie.value = locale
   }
 
-  function hydrate(saved: Locale) {
-    if (saved === 'uz' || saved === 'ru') current.value = saved
-  }
-
-  return { current, label, set, hydrate }
+  return { current, label, set }
 })

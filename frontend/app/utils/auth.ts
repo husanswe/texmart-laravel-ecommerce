@@ -16,6 +16,6 @@ export function apiErrorMessage(e: any): string {
     const first = Object.values(data.errors as Record<string, string[]>).flat()[0]
     if (first) return first
   }
-  if (e?.response?.status === 429) return "Juda ko'p urinish. Birozdan so'ng qayta urinib ko'ring."
-  return data?.message ?? "Xatolik yuz berdi. Qayta urinib ko'ring."
+  if (e?.response?.status === 429) return tr('errors.tooManyAttempts')
+  return data?.message ?? tr('errors.generic')
 }

@@ -2,7 +2,8 @@
 
 import { Eye, EyeOff } from '@lucide/vue'
 definePageMeta({ middleware: 'guest' })
-useSeoMeta({ title: 'Kirish' })
+const t = useT()
+useSeoMeta({ title: () => t('common.login') })
 
 const auth = useAuthStore()
 const route = useRoute()
@@ -31,11 +32,11 @@ async function submit() {
 <template>
   <div class="container-page flex justify-center py-10 md:py-16">
     <form class="w-full max-w-md rounded-lg border border-line bg-surface p-6 md:p-8" @submit.prevent="submit">
-      <h1 class="text-h2">Kirish</h1>
-      <p class="mt-1 text-small text-ink-500">Telefon raqamingiz va parolingizni kiriting.</p>
+      <h1 class="text-h2">{{ t('common.login') }}</h1>
+      <p class="mt-1 text-small text-ink-500">{{ t('auth.loginHint') }}</p>
 
       <label class="mt-6 block">
-        <span class="text-small font-medium text-ink-700">Telefon raqami</span>
+        <span class="text-small font-medium text-ink-700">{{ t('common.phoneNumber') }}</span>
         <input
           v-model="phone"
           type="tel"
@@ -48,7 +49,7 @@ async function submit() {
       </label>
 
       <label class="mt-4 block">
-        <span class="text-small font-medium text-ink-700">Parol</span>
+        <span class="text-small font-medium text-ink-700">{{ t('auth.password') }}</span>
           <div class="relative mt-1">
             <input
               v-model="password"
@@ -60,7 +61,7 @@ async function submit() {
             <button
               type="button"
               class="absolute inset-y-0 right-0 grid w-12 place-items-center text-ink-500 transition-colors hover:text-ink-900"
-              :aria-label="showPassword ? 'Parolni yashirish' : 'Parolni ko\'rsatish'"
+              :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')"
               @click="showPassword = !showPassword"
             >
               <component :is="showPassword ? EyeOff : Eye" class="size-5" aria-hidden="true" />
@@ -77,12 +78,12 @@ async function submit() {
         :disabled="loading"
         class="btn-press mt-6 h-12 w-full rounded-lg bg-brand-600 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
       >
-        {{ loading ? 'Kirilmoqda...' : 'Kirish' }}
+        {{ loading ? t('auth.signingIn') : t('common.login') }}
       </button>
 
       <p class="mt-4 text-center text-small text-ink-500">
-        Hisobingiz yo'qmi?
-        <NuxtLink to="/register" class="font-semibold text-brand-700 hover:text-brand-500">Ro'yxatdan o'tish</NuxtLink>
+        {{ t('auth.noAccount') }}
+        <NuxtLink to="/register" class="font-semibold text-brand-700 hover:text-brand-500">{{ t('common.register') }}</NuxtLink>
       </p>
     </form>
   </div>

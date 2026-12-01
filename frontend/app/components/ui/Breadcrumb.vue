@@ -10,7 +10,7 @@ defineProps<{ items: Crumb[] }>()
 </script>
 
 <template>
-  <nav aria-label="Sahifa yo'li">
+  <nav :aria-label="tr('ui.breadcrumb')">
     <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-small text-ink-500">
       <li v-for="(item, i) in items" :key="i" class="flex items-center gap-1.5">
         <NuxtLink

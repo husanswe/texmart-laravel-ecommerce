@@ -3,7 +3,8 @@
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import type { Category } from '~/types'
 
-useSeoMeta({ title: 'Katalog' })
+const t = useT()
+useSeoMeta({ title: () => t('common.catalog') })
 
 const route = useRoute()
 const router = useRouter()
@@ -12,11 +13,11 @@ const router = useRouter()
 const page = computed(() => Math.max(1, Number(route.query.page) || 1))
 const sort = computed(() => (route.query.sort as string) || 'latest')
 
-const SORTS = [
-  { value: 'latest', label: 'Yangilari' },
-  { value: 'price_asc', label: 'Avval arzonlari' },
-  { value: 'price_desc', label: 'Avval qimmatlari' },
-]
+const SORTS = computed(() => [
+  { value: 'latest', label: t('catalog.sortNewest') },
+  { value: 'price_asc', label: t('catalog.sortCheap') },
+  { value: 'price_desc', label: t('catalog.sortExpensive') },
+])
 
 // Categories: GET /categories returns { data: [...] }
 const { data: rawCategories } = await useAsyncData('catalog-categories', () => useApi<any>('/categories'))
@@ -40,11 +41,11 @@ function setQuery(next: Record<string, string | number | undefined>) {
 
 <template>
   <div class="container-page py-6 md:py-8">
-    <h1 class="sr-only">Katalog</h1>
+    <h1 class="sr-only">{{ t('common.catalog') }}</h1>
 
     <!-- Categories -->
     <section>
-      <h2 class="mb-4 text-h2-m md:text-h2">Kategoriyalar</h2>
+      <h2 class="mb-4 text-h2-m md:text-h2">{{ t('common.categories') }}</h2>
       <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
         <CategoryTile v-for="category in categories" :key="category.id" :category="category" />
       </div>
@@ -54,12 +55,12 @@ function setQuery(next: Record<string, string | number | undefined>) {
     <section class="mt-10 md:mt-14">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 class="text-h2-m md:text-h2">
-          Barcha mahsulotlar
+          {{ t('catalog.allProducts') }}
           <span class="text-small font-normal text-ink-500 tnum">({{ meta.total }})</span>
         </h2>
 
         <label class="flex items-center gap-2 text-small text-ink-500">
-          Saralash:
+          {{ t('catalog.sortBy') }}
           <select
             :value="sort"
             class="h-10 rounded-md border border-line bg-white px-3 text-ink-900 outline-none focus:border-brand-500"
@@ -70,9 +71,9 @@ function setQuery(next: Record<string, string | number | undefined>) {
         </label>
       </div>
 
-      <div v-if="pending && !rawProducts" class="py-10 text-center text-ink-500">Yuklanmoqda...</div>
-      <div v-else-if="error" class="py-10 text-center text-red-500">Xatolik yuz berdi.</div>
-      <div v-else-if="products.length === 0" class="py-10 text-center text-ink-500">Mahsulotlar topilmadi.</div>
+      <div v-if="pending && !rawProducts" class="py-10 text-center text-ink-500">{{ t('common.loading') }}</div>
+      <div v-else-if="error" class="py-10 text-center text-red-500">{{ t('common.error') }}</div>
+      <div v-else-if="products.length === 0" class="py-10 text-center text-ink-500">{{ t('catalog.empty') }}</div>
 
       <template v-else>
         <div
@@ -83,12 +84,12 @@ function setQuery(next: Record<string, string | number | undefined>) {
         </div>
 
         <!-- Pagination -->
-        <nav v-if="meta.last_page > 1" class="mt-8 flex items-center justify-center gap-2" aria-label="Sahifalar">
+        <nav v-if="meta.last_page > 1" class="mt-8 flex items-center justify-center gap-2" :aria-label="t('common.pages')">
           <button
             type="button"
             class="grid size-10 place-items-center rounded-md border border-line bg-white text-ink-700 hover:border-brand-300 disabled:opacity-40"
             :disabled="page <= 1"
-            aria-label="Oldingi sahifa"
+            :aria-label="t('common.prevPage')"
             @click="setQuery({ page: page - 1 })"
           >
             <ChevronLeft class="size-5" />
@@ -110,7 +111,7 @@ function setQuery(next: Record<string, string | number | undefined>) {
             type="button"
             class="grid size-10 place-items-center rounded-md border border-line bg-white text-ink-700 hover:border-brand-300 disabled:opacity-40"
             :disabled="page >= meta.last_page"
-            aria-label="Keyingi sahifa"
+            :aria-label="t('common.nextPage')"
             @click="setQuery({ page: page + 1 })"
           >
             <ChevronRight class="size-5" />

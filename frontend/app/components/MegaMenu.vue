@@ -8,6 +8,8 @@ const props = defineProps<{
   categories: Category[]
 }>()
 
+const t = useT()
+
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 
 const isOpen = computed(() => props.modelValue)
@@ -51,7 +53,7 @@ const { data: brands } = await useAsyncData('mega-menu-brands', () => listBrands
         class="relative border-t border-line bg-surface shadow-float outline-none"
         role="dialog"
         aria-modal="true"
-        aria-label="Mahsulotlar katalogi"
+        :aria-label="t('header.catalogButton')"
         tabindex="-1"
       >
         <div class="container-page grid h-[min(560px,calc(100vh-180px))] grid-cols-[300px_1fr_280px] py-4">
@@ -84,7 +86,7 @@ const { data: brands } = await useAsyncData('mega-menu-brands', () => listBrands
               :to="`/c/${active.slug}`"
               class="mt-5 block text-body font-semibold text-ink-900 transition-colors hover:text-brand-700"
             >
-              Barcha {{ active.name.toLowerCase() }}
+              {{ t('mega.all', { name: active.name.toLowerCase() }) }}
               <span class="font-normal text-ink-300 tnum">({{ active.products_count ?? 0 }})</span>
             </NuxtLink>
 
@@ -98,12 +100,12 @@ const { data: brands } = await useAsyncData('mega-menu-brands', () => listBrands
                 </NuxtLink>
               </li>
             </ul>
-            <p v-else class="mt-3 text-small text-ink-300">Bu kategoriyada bo'limlar yo'q.</p>
+            <p v-else class="mt-3 text-small text-ink-300">{{ t('mega.noSubcategories') }}</p>
           </div>
 
           <!-- Right: brands -->
           <div class="min-h-0 overflow-y-auto border-l border-line pl-6">
-            <p class="mb-3 text-small font-medium text-ink-500">Brendlar</p>
+            <p class="mb-3 text-small font-medium text-ink-500">{{ t('mega.brands') }}</p>
             <ul class="grid grid-cols-2 gap-3">
               <li
                 v-for="brand in brands"

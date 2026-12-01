@@ -3,6 +3,7 @@ import { Heart, Scale } from '@lucide/vue'
 
 const props = defineProps<{ productId: number }>()
 
+const t = useT()
 const favorites = useFavoritesStore()
 const compare = useCompareStore()
 
@@ -18,7 +19,7 @@ const compareBlocked = computed(() => compare.isFull && !isCompared.value)
       type="button"
       class="btn-press flex size-9 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:bg-white"
       :aria-pressed="isFav"
-      :aria-label="isFav ? 'Tanlanganlardan olib tashlash' : 'Tanlanganlarga qo\'shish'"
+      :aria-label="isFav ? t('actions.removeFavorite') : t('actions.addFavorite')"
       @click.prevent.stop="favorites.toggle(productId)"
     >
       <Heart class="size-5" :class="isFav ? 'fill-red-500 text-red-500' : 'text-ink-500'" />
@@ -29,8 +30,8 @@ const compareBlocked = computed(() => compare.isFull && !isCompared.value)
       class="btn-press flex size-9 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
       :disabled="compareBlocked"
       :aria-pressed="isCompared"
-      :title="compareBlocked ? 'Eng ko\'pi bilan 4 ta mahsulotni solishtirish mumkin' : 'Taqqoslash'"
-      :aria-label="isCompared ? 'Taqqoslashdan olib tashlash' : 'Taqqoslashga qo\'shish'"
+      :title="compareBlocked ? t('actions.compareFull') : t('common.compare')"
+      :aria-label="isCompared ? t('actions.removeCompare') : t('actions.addCompare')"
       @click.prevent.stop="compare.toggle(productId)"
     >
       <Scale class="size-5" :class="isCompared ? 'text-brand-600' : 'text-ink-500'" />

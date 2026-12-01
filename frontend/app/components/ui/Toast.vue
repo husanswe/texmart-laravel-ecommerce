@@ -24,7 +24,7 @@ const TONE_CLASS: Record<ToastTone, string> = {
     <button
       type="button"
       class="-mr-1.5 -mt-0.5 grid size-7 shrink-0 place-items-center rounded-sm text-ink-500 transition-colors hover:bg-canvas hover:text-ink-900"
-      aria-label="Yopish"
+      :aria-label="tr('ui.close')"
       @click="$emit('dismiss')"
     >
       <X class="size-4" aria-hidden="true" />
