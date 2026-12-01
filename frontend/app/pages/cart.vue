@@ -66,33 +66,57 @@ async function remove(item: any) {
     <div v-else class="grid gap-6 lg:grid-cols-[1fr_360px]">
       <!-- Items -->
       <ul class="divide-y divide-line rounded-lg border border-line bg-surface">
-        <li v-for="item in items" :key="item.id" class="flex flex-wrap items-center gap-4 p-4 sm:p-5">
-          <NuxtLink :to="`/p/${item.slug}`" class="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
+        <!-- Phones: stacked — photo, then the text at full width, then the
+             actions row. Side by side, the text was squeezed between the photo
+             and the controls into a one-word-per-line column.
+             sm and up: a single row. -->
+        <li
+          v-for="item in items"
+          :key="item.id"
+          class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5"
+        >
+          <NuxtLink
+            :to="`/p/${item.slug}`"
+            class="mx-auto flex size-36 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white sm:mx-0 sm:size-24"
+          >
             <img v-if="item.image" :src="item.image" :alt="item.name" class="h-full w-full object-contain" />
           </NuxtLink>
 
-          <div class="min-w-0 flex-1">
+          <div class="min-w-0 sm:flex-1">
             <p class="text-h3 tabular-nums">{{ formatSum(item.price) }}</p>
-            <NuxtLink :to="`/p/${item.slug}`" class="mt-1 block font-medium text-ink-900 hover:text-brand-600">
+            <NuxtLink
+              :to="`/p/${item.slug}`"
+              class="mt-1 block font-medium break-words text-ink-900 hover:text-brand-600"
+            >
               {{ item.name }} {{ item.variant_name }}
             </NuxtLink>
-            <p class="mt-1 text-small text-ink-500">Mahsulot kodi: {{ item.sku }}</p>
+            <p class="mt-1 text-small break-all text-ink-500">Mahsulot kodi: {{ item.sku }}</p>
           </div>
 
-          <button class="p-2 text-ink-500 hover:text-red-500" aria-label="O'chirish" @click="remove(item)">
-            <Trash2 class="size-5" />
-          </button>
+          <div class="flex items-center justify-between gap-4 sm:justify-end">
+            <button class="p-2 text-ink-500 hover:text-red-500" aria-label="O'chirish" @click="remove(item)">
+              <Trash2 class="size-5" />
+            </button>
 
-          <div class="flex items-center gap-3">
-            <button class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
-              :disabled="item.quantity <= 1" @click="changeQty(item, item.quantity - 1)">
-              <Minus class="size-4" />
-            </button>
-            <span class="w-6 text-center tabular-nums">{{ item.quantity }}</span>
-            <button class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
-              :disabled="item.quantity >= item.stock" @click="changeQty(item, item.quantity + 1)">
-              <Plus class="size-4" />
-            </button>
+            <div class="flex items-center gap-3">
+              <button
+                class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
+                :disabled="item.quantity <= 1"
+                aria-label="Kamaytirish"
+                @click="changeQty(item, item.quantity - 1)"
+              >
+                <Minus class="size-4" />
+              </button>
+              <span class="w-6 text-center tabular-nums">{{ item.quantity }}</span>
+              <button
+                class="flex size-8 items-center justify-center rounded-md bg-canvas disabled:opacity-40"
+                :disabled="item.quantity >= item.stock"
+                aria-label="Ko'paytirish"
+                @click="changeQty(item, item.quantity + 1)"
+              >
+                <Plus class="size-4" />
+              </button>
+            </div>
           </div>
         </li>
       </ul>
