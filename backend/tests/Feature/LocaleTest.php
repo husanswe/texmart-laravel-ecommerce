@@ -144,3 +144,15 @@ it('returns translated names, not raw translation objects, from autocomplete', f
         ->assertOk()
         ->assertJsonPath('0.name', 'Test Vacuum');
 });
+
+it('translates validation errors', function () {
+    $this->postJson('/api/v1/register?lang=ru', [])
+        ->assertStatus(422)
+        ->assertJsonPath('errors.phone.0', 'Поле телефон обязательно для заполнения.');
+
+    $this->postJson('/api/v1/register', [], NO_LANGUAGE)
+        ->assertJsonPath('errors.phone.0', 'Telefon raqami kiritilishi shart.');
+
+    $this->postJson('/api/v1/register?lang=en', [])
+        ->assertJsonPath('errors.phone.0', 'The phone field is required.');
+});
