@@ -6,26 +6,16 @@ const COLUMNS = [
   {
     title: 'Xaridorlarga',
     links: [
-      { label: 'Savol-javob', to: '/help/faq' },
-      { label: 'Saytda buyurtma berish', to: '/help/order' },
-      { label: 'Qaytarish va almashtirish', to: '/help/returns' },
+      { label: 'Savol-javob', to: '/help#faq' },
+      { label: 'Saytda buyurtma berish', to: '/help#order' },
+      { label: 'Qaytarish va almashtirish', to: '/help#returns' },
     ],
   },
   {
     title: 'Texmart',
     links: [
       { label: 'Biz haqimizda', to: '/about' },
-      { label: "Bizning do'konlarimiz", to: '/shops' },
       { label: 'Aloqa', to: '/contact' },
-    ],
-  },
-  {
-    title: "Ma'lumot",
-    links: [
-      { label: 'Maqolalar', to: '/blog' },
-      { label: "Muddatli to'lov", to: '/installment' },
-      { label: 'Oferta', to: '/oferta' },
-      { label: 'Vakansiyalar', to: '/careers' },
     ],
   },
 ]
@@ -46,7 +36,7 @@ const year = new Date().getFullYear()
 <template>
   <footer class="mt-auto bg-ink-900 text-ink-300">
     <div class="container-page py-7 md:py-10">
-      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1.3fr]">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">
         <!-- Wordmark + social -->
         <div>
           <TexmartLogo tone="dark" />
