@@ -48,6 +48,10 @@ class ProductController extends Controller
             });
         });
 
+        $query->when($request->filled('q'), function ($q) use ($request) {
+            $q->where('text_search');
+        });
+
         
         $filteredProductIds = (clone $query)->pluck('products.id');
         
