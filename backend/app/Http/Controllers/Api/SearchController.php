@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\SearchResource;
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +21,8 @@ class SearchController extends Controller
         }
 
         $products = Product::query()
-            ->with('brand')
+            // The storefront's ProductCard needs the first image and the brand name.
+            ->with(['brand', 'productImage'])
             ->when($searchTerm, function ($q, $searchTerm) {
                 $q->where(function ($sub) use ($searchTerm) {
                     $sub->where('name', 'like', "%{$searchTerm}%")
@@ -33,7 +34,7 @@ class SearchController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return SearchResource::collection($products);
+        return ProductResource::collection($products);
     }
 
     public function autocomplete(string $searchTerm): JsonResponse

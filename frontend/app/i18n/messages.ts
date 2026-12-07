@@ -117,6 +117,23 @@ export const messages = {
   'search.label': { uz: "Mahsulotlar bo'yicha qidiruv", ru: 'Поиск по товарам', en: 'Search products' },
   'search.placeholder': { uz: 'Qidiruv', ru: 'Поиск', en: 'Search' },
   'search.submit': { uz: 'Qidirish', ru: 'Найти', en: 'Search' },
+  'search.suggestions': { uz: 'Qidiruv takliflari', ru: 'Подсказки поиска', en: 'Search suggestions' },
+  'search.allResults': {
+    uz: "«{q}» bo'yicha barcha natijalar",
+    ru: 'Все результаты по запросу «{q}»',
+    en: 'All results for “{q}”',
+  },
+  'search.enterTerm': { uz: "Qidiruv so'zini kiriting.", ru: 'Введите поисковый запрос.', en: 'Enter a search term.' },
+  'search.resultsFor': {
+    uz: "«{q}» bo'yicha natijalar",
+    ru: 'Результаты по запросу «{q}»',
+    en: 'Results for “{q}”',
+  },
+  'search.noResults': {
+    uz: "«{q}» bo'yicha hech narsa topilmadi.",
+    ru: 'По запросу «{q}» ничего не найдено.',
+    en: 'Nothing found for “{q}”.',
+  },
 
   /* ── Footer ─────────────────────────────────────────────────────────── */
   'footer.customers': { uz: 'Xaridorlarga', ru: 'Покупателям', en: 'For customers' },
