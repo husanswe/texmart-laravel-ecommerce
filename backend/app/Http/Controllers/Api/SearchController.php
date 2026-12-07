@@ -10,8 +10,9 @@ use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    public function index(Request $request) {
-        $searchTerm = $request->input('q');
+    public function index(Request $request)
+    {
+        $searchTerm = (string) $request->input('q');
 
         $autocomplete = $request->boolean('autocomplete');
 
@@ -20,16 +21,23 @@ class SearchController extends Controller
         }
 
         $products = Product::query()
+            ->with('brand')
             ->when($searchTerm, function ($q, $searchTerm) {
-            $q->where('name', 'LIKE', "%{$searchTerm}%");
-        })
-        ->paginate(10)
-        ->withQueryString();
+                $q->where(function ($sub) use ($searchTerm) {
+                    $sub->where('name', 'like', "%{$searchTerm}%")
+                        ->orWhereHas('brand', function ($brand) use ($searchTerm) {
+                            $brand->where('name', 'like', "%{$searchTerm}%");
+                        });
+                });
+            })
+            ->paginate(10)
+            ->withQueryString();
 
         return SearchResource::collection($products);
     }
 
-    public function autocomplete(string $searchTerm): JsonResponse {
+    public function autocomplete(string $searchTerm): JsonResponse
+    {
 
         if (strlen($searchTerm) < 2) {
             return response()->json([]);
@@ -37,13 +45,18 @@ class SearchController extends Controller
 
         return response()->json(
             Product::query()
-            ->where('name', 'like', "%{$searchTerm}%")
-            ->select('id', 'name', 'slug')
-            ->limit(5)
-            ->get()
-            // name is translatable; return it in the request's language.
-            ->map(fn ($p) => ['id' => $p->id, 'name' => $p->name, 'slug' => $p->slug])
+                ->where(function ($sub) use ($searchTerm) {
+                    $sub->where('name', 'like', "%{$searchTerm}%")
+                        ->orWhereHas('brand', function ($brand) use ($searchTerm) {
+                            $brand->where('name', 'like', "%{$searchTerm}%");
+                        });
+                })
+                ->select('id', 'name', 'slug')
+                ->limit(5)
+                ->get()
+                // name is translatable; return it in the request's language.
+                ->map(fn($p) => ['id' => $p->id, 'name' => $p->name, 'slug' => $p->slug])
         );
-            
+
     }
 }
