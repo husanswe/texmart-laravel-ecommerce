@@ -58,6 +58,5 @@ class SearchController extends Controller
                 // name is translatable; return it in the request's language.
                 ->map(fn($p) => ['id' => $p->id, 'name' => $p->name, 'slug' => $p->slug])
         );
-
     }
 }
